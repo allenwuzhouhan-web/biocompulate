@@ -1,0 +1,25 @@
+{
+  "name": "biocompulate-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Biocompulate Studio — Comparative Bio (DNA) vs. Silicon (CMOS) simulator UI in the BCMT SnapGene 9 Light + Shapr3D design system.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort"
+  },
+  "dependencies": {
+    "lucide-react": "1.73.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

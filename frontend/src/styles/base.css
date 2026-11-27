@@ -1,0 +1,109 @@
+/* Biocompulate Studio base reset & application shell (SnapGene 9 Light). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--sg-window);
+  color: var(--sg-text);
+  font-family: var(--sg-font-ui);
+  font-size: var(--sg-fs-13);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  cursor: default;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+code, pre, .bc-mono {
+  font-family: var(--sg-font-mono);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  box-shadow: var(--sg-focus-shadow);
+  border-radius: var(--sg-radius-sm);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sg-scroll-thumb-overlay) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sg-scroll-thumb-overlay);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 5px;
+}
+
+/* Main window layout matching BCMT Studio */
+.bc-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--sg-window);
+}
+
+.bc-app__body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.bc-app__workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--sg-window);
+}
+
+.bc-app__main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--sg-view-bg);
+}
+
+.bc-view {
+  padding: 12px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1380px;
+}

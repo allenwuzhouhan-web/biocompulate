@@ -1,0 +1,254 @@
+/* SnapGene 9 Light window chrome for Biocompulate Studio. */
+
+/* Title bar (32px + 1px #00c0ff SnapGene cyan rule) */
+.bc-titlebar {
+  display: flex;
+  align-items: flex-start;
+  height: calc(var(--sg-tabstrip-h) + 1px);
+  background: var(--sg-chrome);
+  border-bottom: 1px solid var(--sg-cyan);
+  flex: 0 0 auto;
+  user-select: none;
+}
+
+.bc-titlebar__lead {
+  position: relative;
+  width: var(--sg-sidebar-w);
+  height: var(--sg-tabstrip-h);
+  border-right: 1px solid var(--sg-cyan);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  gap: 10px;
+}
+
+.bc-titlebar__lights {
+  display: inline-flex;
+  gap: 8px;
+}
+
+/* When embedded in native macOS WKWebView (.fullSizeContentView), reserve space for real OS traffic lights. */
+html.bc-native-macos .bc-titlebar__lights {
+  visibility: hidden;
+  width: 62px;
+}
+
+html.bc-native-macos .bc-titlebar {
+  -webkit-app-region: drag;
+}
+
+.bc-titlebar__light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+}
+
+.bc-titlebar__light--close { background: #ff5f57; }
+.bc-titlebar__light--min   { background: #febc2e; }
+.bc-titlebar__light--zoom  { background: #28c840; }
+
+.bc-titlebar__brand {
+  font-size: var(--sg-fs-12);
+  font-weight: 600;
+  color: var(--sg-text-strong);
+  margin-left: 6px;
+}
+
+.bc-titlebar__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: calc(var(--sg-tabstrip-h) + 1px);
+  padding: 0 14px;
+  background: #ffffff;
+  border-right: 1px solid var(--sg-cyan);
+  font-size: var(--sg-fs-12);
+  color: var(--sg-text-strong);
+  margin-bottom: -1px;
+  z-index: 1;
+}
+
+.bc-titlebar__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: var(--sg-tabstrip-h);
+  padding-right: 12px;
+  gap: 8px;
+  font-size: var(--sg-fs-11);
+  color: var(--sg-text-secondary);
+}
+
+/* Sidebar (263px with 1px #00c0ff right edge) */
+.bc-sidebar {
+  width: var(--sg-sidebar-w);
+  flex: 0 0 auto;
+  background: var(--sg-chrome);
+  border-right: 1px solid var(--sg-cyan);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 10px 8px;
+  gap: 12px;
+}
+
+.bc-sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bc-sidebar__heading {
+  font-size: var(--sg-fs-10);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sg-text-secondary);
+  padding: 0 6px;
+}
+
+.bc-sidebar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: var(--sg-row-h);
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--sg-radius-sm);
+  background: transparent;
+  color: var(--sg-text-strong);
+  font-size: var(--sg-fs-12);
+  text-align: left;
+  width: 100%;
+}
+
+.bc-sidebar__row:hover {
+  background: var(--sg-hover);
+}
+
+.bc-sidebar__row--active {
+  background: var(--sg-accent);
+  color: #ffffff;
+}
+
+.bc-sidebar__row--active:hover {
+  background: var(--sg-accent);
+}
+
+.bc-sidebar__kv {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sg-fs-11);
+  padding: 2px 6px;
+  color: var(--sg-text-tertiary);
+}
+
+.bc-sidebar__kv strong {
+  font-family: var(--sg-font-mono);
+  font-weight: 500;
+  color: var(--sg-text-strong);
+}
+
+.bc-sidebar__caveat {
+  margin-top: auto;
+  padding: 8px;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-hairline-soft);
+  background: var(--sg-group-bg);
+  font-size: var(--sg-fs-10);
+  line-height: 1.45;
+  color: var(--sg-text-tertiary);
+}
+
+/* Main Toolbar (55px white + 1px hairline) */
+.bc-topbar {
+  height: var(--sg-toolbar-h);
+  flex: 0 0 auto;
+  background: var(--sg-chrome);
+  border-bottom: 1px solid var(--sg-hairline);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.bc-topbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bc-topbar__sep {
+  width: 1px;
+  height: 26px;
+  background: var(--sg-hairline);
+  flex: 0 0 auto;
+}
+
+.bc-topbar__label {
+  font-size: var(--sg-fs-11);
+  color: var(--sg-text-secondary);
+  margin-right: 2px;
+}
+
+.bc-topbar__right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Bottom bar (28px SnapGene document-sheet view tabs + status readout) */
+.bc-bottombar {
+  height: var(--sg-bottombar-h);
+  flex: 0 0 auto;
+  background: var(--sg-bottombar);
+  border-top: 1px solid var(--sg-hairline-status);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.bc-viewtabs {
+  display: flex;
+  align-items: stretch;
+}
+
+.bc-viewtab {
+  border: none;
+  border-right: 1px solid var(--sg-hairline);
+  background: var(--sg-bottombar);
+  color: var(--sg-text-secondary);
+  padding: 0 13px;
+  font-size: var(--sg-fs-12);
+  font-weight: 500;
+}
+
+.bc-viewtab:hover {
+  color: var(--sg-text-strong);
+}
+
+.bc-viewtab--active {
+  background: #ffffff;
+  color: var(--sg-text-strong);
+  margin-top: -1px;
+  border-top: 1px solid #ffffff;
+}
+
+.bc-readout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sg-font-canvas);
+  font-size: var(--sg-fs-11);
+  color: var(--sg-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
