@@ -1,0 +1,200 @@
+paper: paper-draft-v1
+status: simulation draft
+source: benchmark_run.json
+content_sha256: sha256:e6b2c77e386ba1715904c1b6b850253e876aafe597e01d79eed12b412f92ee46
+caveat: In-silico comparative simulation only. DNA circuits are modeled via SantaLucia
+  nearest-neighbor thermodynamics, seesaw/Adleman kinetics, and Avogadro stoichiometry
+  — no wet-lab DNA assay was performed, and any 3D-printed physical module contains
+  no DNA. L2 device and L3 lifecycle overheads rely on explicitly tagged literature
+  estimates unless host measurements are directly recorded.
+ruo_notice: Research Use Only (RUO). Biocompulate models and synthetic DNA sequences
+  are for comparative computational research only and are not validated for clinical
+  diagnosis, therapeutic dosing, or in vivo administration.
+note: Each cell resolves against the same canonically sealed JSON. Expand braces using
+  that CSV row. An empty numeric cell is unavailable or inapplicable. The native solver
+  completion flag applies only to silicon search. DNA volume and mass are demand for
+  one planted tube.
+claims:
+- claim: Registered 16-vector truth table
+  table: task1_sqrt4_metrics.csv
+  rows: 18
+  source: benchmark_run.json
+  columns:
+    threshold: '{case_pointer}/threshold'
+    level: '{level_pointer}/level'
+    substrate: '{level_pointer}/substrate'
+    ops: '{level_pointer}/operations_count'
+    landauer_ratio: '{level_pointer}/landauer_ratio'
+    level_pointer: RFC 6901 pointer to the sealed LevelMetrics object
+    case_pointer: RFC 6901 pointer to the enclosing case
+    caveat: /caveat
+    ruo_notice: /ruo_notice
+    content_sha256: /content_sha256
+    energy_per_op_j: '{level_pointer}/energy_per_op_j/value'
+    energy_per_op_prov: '{level_pointer}/energy_per_op_j/provenance'
+    energy_per_op_j_unit: '{level_pointer}/energy_per_op_j/unit'
+    energy_per_op_j_source: '{level_pointer}/energy_per_op_j/formula_or_source'
+    time_to_solution_s: '{level_pointer}/time_to_solution_s/value'
+    time_prov: '{level_pointer}/time_to_solution_s/provenance'
+    time_to_solution_s_unit: '{level_pointer}/time_to_solution_s/unit'
+    time_to_solution_s_source: '{level_pointer}/time_to_solution_s/formula_or_source'
+    energy_to_solution_j: '{level_pointer}/energy_to_solution_j/value'
+    energy_total_prov: '{level_pointer}/energy_to_solution_j/provenance'
+    energy_to_solution_j_unit: '{level_pointer}/energy_to_solution_j/unit'
+    energy_to_solution_j_source: '{level_pointer}/energy_to_solution_j/formula_or_source'
+    error_rate: '{level_pointer}/error_rate/value'
+    error_prov: '{level_pointer}/error_rate/provenance'
+    error_rate_unit: '{level_pointer}/error_rate/unit'
+    error_rate_source: '{level_pointer}/error_rate/formula_or_source'
+    edp_js: '{level_pointer}/energy_delay_product_js/value'
+    edp_prov: '{level_pointer}/energy_delay_product_js/provenance'
+    edp_js_unit: '{level_pointer}/energy_delay_product_js/unit'
+    edp_js_source: '{level_pointer}/energy_delay_product_js/formula_or_source'
+  file_sha256: 2ded14ce9047cbf809b6bda740d232d723af020557f4beb44d374acb88985e83
+- claim: Planted and negative-control search pair
+  table: task2_hampath_metrics.csv
+  rows: 432
+  source: benchmark_run.json
+  columns:
+    threshold: '{case_pointer}/threshold'
+    level: '{level_pointer}/level'
+    substrate: '{level_pointer}/substrate'
+    ops: '{level_pointer}/operations_count'
+    landauer_ratio: '{level_pointer}/landauer_ratio'
+    level_pointer: RFC 6901 pointer to the sealed LevelMetrics object
+    case_pointer: RFC 6901 pointer to the enclosing case
+    caveat: /caveat
+    ruo_notice: /ruo_notice
+    content_sha256: /content_sha256
+    energy_per_op_j: '{level_pointer}/energy_per_op_j/value'
+    energy_per_op_prov: '{level_pointer}/energy_per_op_j/provenance'
+    energy_per_op_j_unit: '{level_pointer}/energy_per_op_j/unit'
+    energy_per_op_j_source: '{level_pointer}/energy_per_op_j/formula_or_source'
+    time_to_solution_s: '{level_pointer}/time_to_solution_s/value'
+    time_prov: '{level_pointer}/time_to_solution_s/provenance'
+    time_to_solution_s_unit: '{level_pointer}/time_to_solution_s/unit'
+    time_to_solution_s_source: '{level_pointer}/time_to_solution_s/formula_or_source'
+    energy_to_solution_j: '{level_pointer}/energy_to_solution_j/value'
+    energy_total_prov: '{level_pointer}/energy_to_solution_j/provenance'
+    energy_to_solution_j_unit: '{level_pointer}/energy_to_solution_j/unit'
+    energy_to_solution_j_source: '{level_pointer}/energy_to_solution_j/formula_or_source'
+    error_rate: '{level_pointer}/error_rate/value'
+    error_prov: '{level_pointer}/error_rate/provenance'
+    error_rate_unit: '{level_pointer}/error_rate/unit'
+    error_rate_source: '{level_pointer}/error_rate/formula_or_source'
+    edp_js: '{level_pointer}/energy_delay_product_js/value'
+    edp_prov: '{level_pointer}/energy_delay_product_js/provenance'
+    edp_js_unit: '{level_pointer}/energy_delay_product_js/unit'
+    edp_js_source: '{level_pointer}/energy_delay_product_js/formula_or_source'
+    n_nodes: '{case_pointer}/n_nodes'
+    edge_count: '{case_pointer}/edge_count'
+    completed: '{case_pointer}/{solver}_completed'
+    cap_reason: '{case_pointer}/silicon_bf_cap_reason'
+    nodes_visited: '{case_pointer}/silicon_bf_nodes_visited'
+    states_evaluated: '{case_pointer}/silicon_dp_states_evaluated'
+    candidate_paths: '{case_pointer}/bio_candidate_paths'
+    required_strands: '{case_pointer}/bio_required_strands'
+    dna_mass_g: '{case_pointer}/bio_dna_mass_g'
+    dna_volume_l: '{case_pointer}/bio_reaction_volume_l'
+    exceeds_bench_mass: '{case_pointer}/bio_exceeds_bench_mass'
+    exceeds_earth_mass: '{case_pointer}/bio_exceeds_earth_mass'
+    solver: bio_levels -> bio_dna, silicon_bf_levels -> silicon_bf, silicon_dp_levels
+      -> silicon_dp
+  file_sha256: b526a5d4c8b20c7ca0bd338e77f8e684cf8b10a750e27b1e897e60156c2b5306
+not_measured:
+- Wet-lab DNA synthesis, kinetics, and fluorescence assay (all DNA results are in-silico
+  simulations).
+- Host Apple Silicon package power via powermetrics (unmeasured_requires_sudo).
+limits:
+- 'Task 1 Bio @ T1: elevated stochastic/leak error rate = 100.0%.'
+- 'Task 2 Silicon brute-force @ T1: reached safety step/time budget at N=11..20 (extrapolated/capped
+  honestly).'
+- 'Task 2 Bio DNA @ T1: exceeds 1 g benchtop oligo mass limit starting at N=10.'
+- 'Task 2 Silicon brute-force @ T2: reached safety step/time budget at N=11..20 (extrapolated/capped
+  honestly).'
+- 'Task 2 Bio DNA @ T2: exceeds 1 g benchtop oligo mass limit starting at N=15.'
+- 'Task 2 Silicon brute-force @ T3: reached safety step/time budget at N=11..20 (extrapolated/capped
+  honestly).'
+- 'Task 2 Bio DNA @ T3: exceeds 1 g benchtop oligo mass limit starting at N=20.'
+policy_scope:
+  automated_checks:
+  - SF01_SEQUENCE_BIOSECURITY
+  - SF02_SYNTHESIS_LENGTH_AND_ALPHABET
+  - SF04_CELL_FREE_ISOTHERMAL
+  - SF06_RUO_AND_SYNOCH_CAVEAT
+  - SEC01_ZERO_PII_AND_PATHS
+  - SEC02_COMPUTE_BOUNDS
+  - SF09_CRYPTOGRAPHIC_SEAL
+  SF03: Fixed circuit and graph identifiers; no archive payload or amplification role.
+  SF05: Purified synthetic, cell-free model. Enzyme-free logic and enzymatic ligation
+    are distinct.
+  SF07: Simulation stage only. No manufacturing bill of materials or synthesis authorization.
+  SF08: Local numerical simulation and file export. No vendor gateway or order operation.
+scalar_provenance:
+  circuit counts, rails and transitions:
+    provenance: simulated
+    source: Count unique synthesized sequences, rail stages or settled net transitions.
+      For each input, decode mean terminal reporter rails using ON >=0.75 and OFF
+      <0.25.
+  logic completion and error:
+    provenance: simulated
+    source: Mean first valid readout time per input; a deadline is recorded when censored.
+      Wrong and censored shots / all shots.
+  strand stability and crosstalk:
+    provenance: analytical
+    source: Nearest-neighbor dG, Tm at 50 nM and longest off-diagonal reverse-complement
+      tract / domain length.
+  voltage, clock, toehold length and fuel concentration:
+    provenance: analytical
+    source: Paired scenario inputs in backend/biocompulate/core/constants.py THRESHOLDS.
+  host wall time and search counters:
+    provenance: measured_host
+    source: perf_counter_ns around native calls. Count DFS nodes entered and DP states
+      evaluated.
+  candidate paths:
+    provenance: analytical
+    source: Entry (0,N-1) of the adjacency matrix raised to N-1.
+  strand, mass and volume demand:
+    provenance: analytical
+    source: Ceil(10/P_recovered_planted) pools, each with N+E strands. Use N_A = 6.02214076e23/mol,
+      327 g/mol/nt, 20 nt, and total stock concentration.
+  Landauer ratio and crossings:
+    provenance: analytical
+    source: Energy per op divided by k_B*300*ln(2); smallest N* with sustained strict
+      within-level win through N_max.
+methods:
+  sqrt4_dna: backend/biocompulate/sim/bio_sqrt4.py. Synthetic reduced circuit; doi:10.1126/science.1200520.
+    Counts, rail concentrations and terminal trace calls are simulated. The reported
+    maximum crosstalk is over distinct recognition domains. OFF/ON input loading is
+    0.1/0.9 x.
+  sqrt4_cmos: backend/biocompulate/sim/silicon_sqrt4.py. Simulated settled data-node
+    transitions, analytical C_eff*V^2 and leakage. Host wall time is measured_host
+    seconds per vector.
+  graph: backend/biocompulate/sim/bio_hampath.py make_benchmark_graph(n_nodes, seed).
+    Analytical graph size and edge count. The negative control removes every edge
+    incident to vertex floor(N/2).
+  mass: Analytical single-tube demand. Candidate paths count endpoint-selected length-N
+    graph walks. Required strands = (N+E)*ceil(10/P_recovered_planted). Mass_g = strands*20*327/N_A.
+    Volume_L = strands/(N_A*C_total_M). Mass walls compare against 1 g and 5.9722e27
+    g. Demand above 10 L is outside the cell-free assay envelope.
+  error: Fixed-register competing splint arms use nearest-neighbor match and isolated
+    internal mismatch energies. Exact weighted subset sums include every accepted
+    vertex order. The reported error is the average of modeled false-positive and
+    false-negative probabilities. doi:10.1073/pnas.95.4.1460; doi:10.1021/bi9825091;
+    doi:10.1126/science.7973651.
+  search: backend/biocompulate/sim/silicon_hampath.py. Node/state counters record
+    actual native work. The permutation baseline checks adjacency at leaves. The planted
+    witness is visited first. Its isolated-vertex control forces exhaustion. Capped
+    durations extrapolate the measured node rate. Sparse Held-Karp includes only reachable
+    states. Both gate counts use a 120-switch work-unit proxy. Actual host ns are
+    preserved in each time source.
+  accounting: backend/biocompulate/core/accounting.py, core/constants.py, and docs/methodology-and-rules.md.
+    Both DNA kernels use the canonical L3 synthesis constant 12.0 J/(nmol nt) (~240
+    kJ/umol per 20-nt oligo, ~360 kJ/umol per 30-nt oligo). Bench, package and fabrication
+    overheads are estimates. A missing solution has no achieved EDP; budget expenditures
+    are retained in the metric sources.
+  crossover: task2_hampath/crossovers gives the smallest N* where Bio stays strictly
+    superior to Silicon for all N >= N* within the same threshold, accounting level
+    and solver. Null means no sustained crossover (transient small-N advantages are
+    narrated in interpretation). A crossing against a capped baseline depends on its
+    analytical projection. A volume outside the assay envelope is a theoretical comparison.

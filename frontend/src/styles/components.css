@@ -1,0 +1,317 @@
+/* Shared BCMT Studio / Shapr3D UI primitives for Biocompulate views. */
+
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: var(--sg-btn-h);
+  padding: 0 11px;
+  font-size: var(--sg-fs-12);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--sg-btn-secondary);
+  color: var(--sg-text-strong);
+  border: 1px solid transparent;
+  border-radius: var(--sg-radius-btn);
+  user-select: none;
+}
+
+.bc-btn:hover:not(:disabled) {
+  background: #e2e2e2;
+}
+
+.bc-btn:active:not(:disabled) {
+  background: #d6d6d6;
+}
+
+.bc-btn:disabled {
+  background: var(--sg-btn-disabled);
+  color: var(--sg-text-disabled);
+}
+
+.bc-btn--primary {
+  background: var(--sg-btn-primary);
+  color: var(--sg-on-accent);
+}
+
+.bc-btn--primary:hover:not(:disabled) {
+  background: var(--sg-accent-hover);
+}
+
+.bc-btn--primary:active:not(:disabled) {
+  background: var(--sg-btn-primary-pressed);
+}
+
+/* Segmented control (SnapGene / macOS track) */
+.bc-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--sg-track);
+  padding: 2px;
+  border-radius: var(--sg-radius-btn);
+  gap: 1px;
+}
+
+.bc-seg__item {
+  height: 20px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sg-text-tertiary);
+  font-size: var(--sg-fs-11);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bc-seg__item--active {
+  background: #ffffff;
+  color: var(--sg-text-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Floating SnapGene cards */
+.bc-card {
+  background: var(--sg-card);
+  border: 1px solid var(--sg-hairline);
+  border-radius: var(--sg-radius-btn);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sg-hairline-soft);
+}
+
+.bc-card__title {
+  font-size: var(--sg-fs-13);
+  font-weight: 600;
+  color: var(--sg-text-strong);
+}
+
+.bc-card__sub {
+  font-size: var(--sg-fs-11);
+  color: var(--sg-text-secondary);
+}
+
+/* Grids */
+.bc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1060px) {
+  .bc-grid-2,
+  .bc-grid-3,
+  .bc-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shapr3D-style inline dimension callout pills & provenance badges */
+.bc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-family: var(--sg-font-mono);
+  font-size: var(--sg-fs-10);
+  font-weight: 600;
+  border: 1px solid var(--sg-hairline);
+  background: var(--sg-group-bg);
+  color: var(--sg-text);
+  white-space: nowrap;
+}
+
+.bc-pill--bio {
+  background: var(--bio-soft);
+  border-color: #b7e4c2;
+  color: var(--bio-color);
+}
+
+.bc-pill--si {
+  background: var(--si-soft);
+  border-color: #b8d4fe;
+  color: var(--si-color);
+}
+
+.bc-pill--bf {
+  background: var(--si-bf-soft);
+  border-color: #e9bdd2;
+  color: var(--si-bf-color);
+}
+
+.bc-pill--ok {
+  background: var(--ok-bg);
+  border-color: #b7e4c2;
+  color: var(--ok);
+}
+
+.bc-pill--warn {
+  background: var(--warn-bg);
+  border-color: #f3d7a3;
+  color: var(--warn);
+}
+
+.bc-pill--bad {
+  background: var(--bad-bg);
+  border-color: #f5b8bf;
+  color: var(--bad);
+}
+
+/* Compact SnapGene data tables */
+.bc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sg-hairline);
+  border-radius: var(--sg-radius-sm);
+  background: #ffffff;
+}
+
+.bc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--sg-fs-12);
+}
+
+.bc-table th {
+  height: var(--sg-table-head-h);
+  padding: 0 10px;
+  text-align: left;
+  font-size: var(--sg-fs-11);
+  font-weight: 600;
+  color: var(--sg-text-tertiary);
+  background: var(--sg-group-bg);
+  border-bottom: 1px solid var(--sg-hairline);
+  white-space: nowrap;
+}
+
+.bc-table td {
+  height: var(--sg-table-row-h);
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--sg-hairline-soft);
+  vertical-align: middle;
+}
+
+.bc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bc-table tbody tr:nth-child(even) {
+  background: var(--sg-zebra);
+}
+
+.bc-table td.num,
+.bc-table th.num {
+  text-align: right;
+  font-family: var(--sg-font-mono);
+}
+
+/* KPI stat cell */
+.bc-kpi {
+  background: var(--sg-group-bg);
+  border: 1px solid var(--sg-hairline-soft);
+  border-radius: var(--sg-radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bc-kpi__label {
+  font-size: var(--sg-fs-11);
+  color: var(--sg-text-secondary);
+}
+
+.bc-kpi__val {
+  font-family: var(--sg-font-mono);
+  font-size: var(--sg-fs-15);
+  font-weight: 600;
+  color: var(--sg-text-strong);
+}
+
+.bc-kpi__meta {
+  font-size: var(--sg-fs-10);
+  color: var(--sg-text-tertiary);
+}
+
+/* Notice / Caveat banner */
+.bc-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-hairline);
+  background: #ffffff;
+  font-size: var(--sg-fs-12);
+  color: var(--sg-text);
+}
+
+.bc-banner--warn {
+  background: var(--warn-bg);
+  border-color: #f3d7a3;
+  color: #6b4100;
+}
+
+.bc-banner--info {
+  background: var(--si-soft);
+  border-color: #b8d4fe;
+  color: #0b3c82;
+}
+
+/* Pure SVG chart container */
+.bc-chart-box {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--sg-hairline-soft);
+  border-radius: var(--sg-radius-sm);
+  padding: 8px;
+}
+
+.bc-chart-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--sg-font-canvas);
+}
+
+/* Empty state (Synoch honesty: never show fabricated numbers!) */
+.bc-empty {
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--sg-text-secondary);
+}
+
+.bc-empty strong {
+  color: var(--sg-text-strong);
+  font-size: var(--sg-fs-14);
+}

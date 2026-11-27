@@ -1,0 +1,93 @@
+/*
+ * Biocompulate Studio design tokens -- inherits BCMT Studio (SnapGene 9 Light + Shapr3D callouts).
+ * Exact surface, hairline, cyan accent (#00c0ff), SnapGene blue (#0068f5), and biology/silicon palette.
+ */
+:root {
+  /* Surfaces */
+  --sg-window: #ffffff;
+  --sg-chrome: #ffffff;
+  --sg-canvas: #ffffff;
+  --sg-view-bg: #f2f2f2;
+  --sg-card: #ffffff;
+  --sg-group-bg: #f6f6f6;
+  --sg-bottombar: #ebebeb;
+  --sg-track: #ebebeb;
+  --sg-zebra: #fafafa;
+  --sg-hover: #f2f2f2;
+  --sg-pressed: #e4e4e4;
+  --sg-btn-primary: #007dff;
+  --sg-btn-primary-pressed: #006be0;
+  --sg-btn-secondary: #ebebeb;
+  --sg-btn-disabled: #f5f5f5;
+  --sg-scroll-thumb-overlay: #9b9b9b;
+
+  /* Hairlines (always 1px) */
+  --sg-hairline: #d6d6d6;
+  --sg-hairline-soft: #e5e5e5;
+  --sg-hairline-status: #d2d2d2;
+  --sg-control-border: #adbfc6;
+  --sg-control-border-dialog: #b8cdde;
+  --sg-cyan: #00c0ff;
+
+  /* Ink */
+  --sg-text: #212121;
+  --sg-text-strong: #000000;
+  --sg-text-secondary: #6e6e6e;
+  --sg-text-tertiary: #545454;
+  --sg-text-disabled: #999999;
+  --sg-icon: #000000;
+  --sg-on-accent: #ffffff;
+
+  /* Accent */
+  --sg-accent: #0068f5;
+  --sg-accent-hover: #005ad6;
+  --sg-accent-control: #007cff;
+  --sg-link: #0068d3;
+  --sg-focus-ring: rgba(0, 122, 255, 0.43);
+  --sg-focus-shadow: 0 0 0 3px var(--sg-focus-ring);
+  --sg-selection: #add6ff;
+
+  /* Semantics */
+  --ok: #1d8a35;
+  --ok-bg: #eef9f1;
+  --warn: #b26b00;
+  --warn-bg: #fff8eb;
+  --bad: #d70015;
+  --bad-bg: #fff1f2;
+
+  /* Substrate comparison hues (high-contrast on white canvas) */
+  --bio-color: #1d8a35;      /* DNA Seesaw / Adleman (BCMT Rail-1 / Fuel green) */
+  --bio-soft: #eef9f1;
+  --si-color: #0068f5;       /* Silicon CMOS / Held-Karp DP (SnapGene blue) */
+  --si-soft: #eef5ff;
+  --si-bf-color: #a62867;    /* Silicon Brute-Force O(N!) (BCMT Gate maroon) */
+  --si-bf-soft: #fdf0f6;
+  --landauer-color: #b26b00; /* Landauer floor / limit amber */
+  --landauer-soft: #fff8eb;
+
+  /* Typography */
+  --sg-font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sg-font-canvas: Verdana, 'DejaVu Sans', Geneva, sans-serif;
+  --sg-font-mono: 'SF Mono', SFMono-Regular, Menlo, Monaco, ui-monospace, Consolas, monospace;
+  --sg-fs-10: 10px;
+  --sg-fs-11: 11px;
+  --sg-fs-12: 12px;
+  --sg-fs-13: 13px;
+  --sg-fs-14: 14px;
+  --sg-fs-15: 15px;
+  --lh: 1.4;
+
+  /* Layout metrics (exact BCMT / SnapGene 9 proportions) */
+  --sg-tabstrip-h: 32px;
+  --sg-toolbar-h: 55px;
+  --sg-sidebar-w: 263px;
+  --sg-bottombar-h: 28px;
+  --sg-row-h: 26px;
+  --sg-table-head-h: 30px;
+  --sg-table-row-h: 28px;
+  --sg-btn-h: 24px;
+  --sg-radius-xs: 3px;
+  --sg-radius-sm: 4px;
+  --sg-radius-btn: 6px;
+  --sg-shadow-float: 0 0 8px rgba(0, 0, 0, 0.14);
+}

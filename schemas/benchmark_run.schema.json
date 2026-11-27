@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odnatr.local/schemas/biocompulate/benchmark_run.schema.json",
+  "title": "Biocompulate Comparative Benchmark Run v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "created_utc",
+    "seed",
+    "caveat",
+    "ruo_notice",
+    "host",
+    "constants",
+    "task1_sqrt4",
+    "task2_hampath",
+    "safety",
+    "honesty_audit",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "biocompulate-v0.1" },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "created_utc": { "type": "string", "format": "date-time" },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "caveat": { "type": "string", "minLength": 20 },
+    "ruo_notice": { "type": "string", "minLength": 20 },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "architecture",
+        "cpu_model",
+        "logical_cores",
+        "memory_gb",
+        "python_version",
+        "powermetrics_status"
+      ],
+      "properties": {
+        "platform": { "type": "string" },
+        "architecture": { "type": "string" },
+        "cpu_model": { "type": "string" },
+        "logical_cores": { "type": "integer", "minimum": 1 },
+        "memory_gb": { "type": "number", "exclusiveMinimum": 0 },
+        "python_version": { "type": "string" },
+        "powermetrics_status": {
+          "type": "string",
+          "enum": ["measured_sudo", "unmeasured_requires_sudo", "unmeasured_unsupported_os"]
+        }
+      }
+    },
+    "constants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["landauer_j_per_bit_300k", "kt_j_300k", "dna_temp_c", "mg2_mm"],
+      "properties": {
+        "landauer_j_per_bit_300k": { "type": "number", "exclusiveMinimum": 0 },
+        "kt_j_300k": { "type": "number", "exclusiveMinimum": 0 },
+        "dna_temp_c": { "type": "number" },
+        "mg2_mm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "task1_sqrt4": { "type": ["object", "null"] },
+    "task2_hampath": { "type": ["object", "null"] },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_version", "cleared", "passed_count", "warn_count", "failed_count", "checks", "oligo_count_screened"],
+      "properties": {
+        "policy_version": { "type": "string" },
+        "cleared": { "type": "boolean" },
+        "passed_count": { "type": "integer", "minimum": 0 },
+        "warn_count": { "type": "integer", "minimum": 0 },
+        "failed_count": { "type": "integer", "minimum": 0 },
+        "oligo_count_screened": { "type": "integer", "minimum": 0 },
+        "checks": { "type": "array" }
+      }
+    },
+    "honesty_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "non_mixing_levels_enforced",
+        "landauer_floor_checked",
+        "zero_pii_verified",
+        "provenance_counts",
+        "unmeasured_items",
+        "disclosed_failures_or_limits"
+      ],
+      "properties": {
+        "non_mixing_levels_enforced": { "type": "boolean" },
+        "landauer_floor_checked": { "type": "boolean" },
+        "zero_pii_verified": { "type": "boolean" },
+        "provenance_counts": { "type": "object" },
+        "unmeasured_items": { "type": "array", "items": { "type": "string" } },
+        "disclosed_failures_or_limits": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "content_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}
